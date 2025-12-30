@@ -1,0 +1,364 @@
+HealthNav MVP - Complete File Structure
+========================================
+
+healthnav/
+│
+├── 📄 Documentation
+│   ├── README.md                        # Complete documentation (9000+ words)
+│   ├── SETUP.md                         # Quick setup guide
+│   ├── PROJECT_SUMMARY.md               # This summary
+│   └── FILE_TREE.txt                    # This file
+│
+├── ⚙️ Configuration Files
+│   ├── package.json                     # Dependencies & scripts
+│   ├── tsconfig.json                    # TypeScript config
+│   ├── tailwind.config.ts               # Tailwind CSS config
+│   ├── postcss.config.mjs               # PostCSS config
+│   ├── next.config.mjs                  # Next.js config
+│   ├── components.json                  # Shadcn/UI config
+│   ├── .eslintrc.json                   # ESLint config
+│   ├── .gitignore                       # Git ignore rules
+│   └── .env.local.example               # Environment variables template
+│
+├── 🏠 App Directory (Next.js App Router)
+│   ├── layout.tsx                       # Root layout + Footer
+│   ├── page.tsx                         # 🏠 Home - Symptom input
+│   ├── globals.css                      # Global styles + Tailwind
+│   ├── error.tsx                        # Error boundary
+│   ├── loading.tsx                      # Loading skeleton
+│   │
+│   ├── api/                             # API Routes
+│   │   ├── triage/
+│   │   │   └── route.ts                 # 🔬 POST/GET triage endpoint
+│   │   └── providers/
+│   │       └── route.ts                 # 🔍 Provider search endpoint
+│   │
+│   ├── results/
+│   │   └── page.tsx                     # 📊 Triage results display
+│   │
+│   ├── providers/
+│   │   └── page.tsx                     # 👨‍⚕️ Provider listings
+│   │
+│   ├── book/
+│   │   └── page.tsx                     # 📅 Booking form
+│   │
+│   └── doctor-pass/
+│       └── page.tsx                     # 📋 Care summary (printable)
+│
+├── 🧩 Components
+│   ├── Footer.tsx                       # ⚠️ Medical disclaimer footer (CRITICAL)
+│   │
+│   └── ui/                              # Shadcn/UI Components
+│       ├── button.tsx                   # Button component
+│       ├── card.tsx                     # Card component
+│       ├── input.tsx                    # Input component
+│       ├── textarea.tsx                 # Textarea component
+│       ├── badge.tsx                    # Badge component
+│       ├── alert.tsx                    # Alert component
+│       └── skeleton.tsx                 # Skeleton loader
+│
+├── 📚 Library
+│   ├── ai/
+│   │   └── triage-service.ts            # 🧠 AI triage engine (CORE)
+│   │
+│   ├── data/
+│   │   └── mock-providers.ts            # 🏥 Provider database + search
+│   │
+│   ├── supabase/
+│   │   ├── client.ts                    # Browser Supabase client
+│   │   └── server.ts                    # Server Supabase client
+│   │
+│   ├── schemas.ts                       # ✅ Zod validation schemas
+│   └── utils.ts                         # Utility functions (cn)
+│
+├── 📝 Types
+│   └── index.ts                         # TypeScript interfaces
+│
+├── 🗄️ Supabase
+│   └── migrations/
+│       └── 001_initial_schema.sql       # 🗃️ Database schema + RLS
+│
+└── 🧪 Scripts
+    └── test-ai.ts                       # AI engine test suite
+
+
+File Count Summary
+==================
+Total Files: 38
+
+By Category:
+- App Pages: 7 (home, results, providers, book, doctor-pass, error, loading)
+- API Routes: 2 (triage, providers)
+- Components: 8 (Footer + 7 UI components)
+- Library: 6 (AI, data, Supabase, schemas, utils)
+- Config: 9 (package.json, tsconfig, tailwind, etc.)
+- Documentation: 4 (README, SETUP, SUMMARY, this file)
+- Database: 1 (schema migration)
+- Tests: 1 (AI test script)
+
+
+Critical Files (Must Review)
+=============================
+1. lib/ai/triage-service.ts       # AI triage logic
+2. app/api/triage/route.ts        # Main API endpoint
+3. lib/schemas.ts                 # Validation rules
+4. supabase/migrations/001_initial_schema.sql  # Database
+5. lib/data/mock-providers.ts     # Provider data
+
+
+Key Features by File
+====================
+
+🏠 Home (app/page.tsx)
+   - Symptom input form
+   - Client-side validation
+   - Loading states
+   - Error handling
+
+📊 Results (app/results/page.tsx)
+   - Emergency alert banner (red)
+   - Severity badge (color-coded)
+   - Key findings display
+   - Red flags warnings
+   - Two CTA buttons
+
+👨‍⚕️ Providers (app/providers/page.tsx)
+   - Provider cards with ratings
+   - Specialty filtering
+   - Availability display
+   - Book appointment CTA
+
+📅 Booking (app/book/page.tsx)
+   - Form validation (Zod)
+   - Real-time error messages
+   - Success confirmation
+   - Database persistence
+
+📋 Doctor Pass (app/doctor-pass/page.tsx)
+   - Professional summary
+   - Print-optimized CSS
+   - Download PDF button
+   - Medical disclaimer
+
+🔬 Triage API (app/api/triage/route.ts)
+   - POST: Analyze symptoms
+   - GET: Retrieve session
+   - Session token generation
+   - Supabase integration
+
+🔍 Providers API (app/api/providers/route.ts)
+   - Search by specialty
+   - Fuzzy matching
+   - Sorted results
+
+🧠 AI Service (lib/ai/triage-service.ts)
+   - Emergency pre-screening
+   - OpenAI GPT-4o integration
+   - Structured output (Zod)
+   - Fallback handling
+
+🏥 Provider Data (lib/data/mock-providers.ts)
+   - 17 mock providers
+   - 8 specialties
+   - Search algorithm
+   - Specialty aliases
+
+🗃️ Database (supabase/migrations/001_initial_schema.sql)
+   - 3 tables (users, triage_sessions, bookings)
+   - Row Level Security policies
+   - Indexes for performance
+   - Triggers for timestamps
+
+
+Tech Stack Overview
+===================
+
+Frontend:
+  ✓ Next.js 14 (App Router)
+  ✓ React 18
+  ✓ TypeScript
+  ✓ Tailwind CSS
+  ✓ Shadcn/UI (Radix UI)
+
+Backend:
+  ✓ Next.js API Routes
+  ✓ Supabase (PostgreSQL)
+  ✓ Row Level Security
+
+AI/ML:
+  ✓ OpenAI GPT-4o
+  ✓ Vercel AI SDK
+  ✓ Zod validation
+
+Icons:
+  ✓ Lucide React
+
+Package Manager:
+  ✓ npm
+
+
+Development Commands
+====================
+
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm start
+
+# Test AI engine
+npm run test:ai
+
+# Lint code
+npm run lint
+
+
+Environment Variables Required
+==============================
+
+Required for app to run:
+1. OPENAI_API_KEY               (from platform.openai.com)
+2. NEXT_PUBLIC_SUPABASE_URL     (from supabase.com)
+3. NEXT_PUBLIC_SUPABASE_ANON_KEY
+4. SUPABASE_SERVICE_ROLE_KEY
+
+Copy .env.local.example to .env.local and fill in values.
+
+
+Database Setup Checklist
+=========================
+
+□ Create Supabase project
+□ Copy connection details to .env.local
+□ Open Supabase SQL Editor
+□ Run supabase/migrations/001_initial_schema.sql
+□ Verify tables in Table Editor:
+  - users
+  - triage_sessions
+  - bookings
+□ Verify RLS is enabled on all tables
+
+
+User Flow
+=========
+
+1. User → Home (/)
+   - Enter symptoms
+   - Submit form
+   ↓
+2. System → AI Analysis
+   - Check emergency keywords
+   - Call OpenAI API
+   - Validate with Zod
+   - Save to database
+   - Generate session token
+   ↓
+3. User → Results (/results?session=xxx)
+   - View severity
+   - View specialty
+   - View findings
+   - Click "Find Providers"
+   ↓
+4. User → Providers (/providers?specialty=xxx&session=xxx)
+   - View filtered providers
+   - Click "Book Appointment"
+   ↓
+5. User → Booking (/book?provider=xxx&session=xxx)
+   - Fill form
+   - Submit
+   - See success
+   ↓
+6. Optional → Doctor Pass (/doctor-pass?session=xxx)
+   - View summary
+   - Print PDF
+
+
+Security Checklist
+==================
+
+✅ Input validation (Zod)
+✅ SQL injection protection (Supabase)
+✅ XSS protection (React auto-escape)
+✅ CSRF protection (Next.js)
+✅ Environment variables (not committed)
+✅ Row Level Security (RLS)
+✅ Anonymous sessions (HIPAA)
+✅ No PII in client storage
+✅ Medical disclaimer on every page
+
+
+HIPAA Compliance Features
+==========================
+
+✅ Anonymous session tokens
+✅ No PII in localStorage/sessionStorage
+✅ Row Level Security enabled
+✅ Audit trail (all sessions logged)
+✅ Medical disclaimer on every page
+✅ SSL/TLS enforced (Vercel + Supabase)
+
+For full HIPAA compliance, also need:
+□ BAA with Supabase
+□ BAA with OpenAI (enterprise)
+□ Access logs
+□ Data retention policy
+□ User consent forms
+
+
+Next Steps After Setup
+=======================
+
+1. Install Node.js (if not already installed)
+2. Run npm install
+3. Configure .env.local
+4. Run database migration
+5. Start dev server (npm run dev)
+6. Test the flow
+7. Run AI test script
+8. Deploy to Vercel (optional)
+
+
+Resources
+=========
+
+- Next.js Docs: https://nextjs.org/docs
+- Vercel AI SDK: https://sdk.vercel.ai
+- Supabase Docs: https://supabase.com/docs
+- Shadcn/UI: https://ui.shadcn.com
+- Tailwind CSS: https://tailwindcss.com
+- OpenAI API: https://platform.openai.com/docs
+
+
+Support
+=======
+
+For issues:
+1. Check SETUP.md troubleshooting section
+2. Review README.md full documentation
+3. Check code comments in critical files
+4. Verify environment variables
+5. Check Supabase logs
+
+
+License
+=======
+
+MIT License
+
+
+Disclaimer
+==========
+
+HealthNav is for informational purposes only and does not provide
+medical advice, diagnosis, or treatment. Always consult a qualified
+healthcare professional. In case of emergency, call 911.
+
+================================================================================
+End of File Tree - HealthNav MVP v1.0
+================================================================================
